@@ -31,7 +31,7 @@ print("--- First 5 Matches ---")
 print(df.head())
 
 # 2. Split data into Features (X) and Target (y)
-X = df[["kills_diff", "gold_diff", "objectives"]]
+X = df.loc[:, ("kills_diff", "gold_diff", "objectives")]
 y = df["won_match"]
 
 # 80% for training the AI, 20% for testing how well it learned
@@ -50,7 +50,7 @@ print(f"\nModel Accuracy on unseen matches: {accuracy * 100:.1f}%")
 
 # 5. Predict a brand-new live match! (+4 kills, +1800 gold, 2 objectives)
 new_match = pd.DataFrame(
-    {"kills_diff":, "gold_diff":, "objectives":}
+    {"kills_diff": (4,), "gold_diff": (1800,), "objectives": (2,)}
 )
 win_prob = model.predict_proba(new_match)[0][1]
 print(f"Predicted Win Probability for your live match: {win_prob * 100:.1f}%")
